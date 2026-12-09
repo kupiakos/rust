@@ -1859,7 +1859,7 @@ fn item_variants(
             let heading_and_fields = match &variant_data.kind {
                 clean::VariantKind::Struct(s) => {
                     // If there is no field to display, no need to add the heading.
-                    if s.fields.iter().any(|f| !f.is_doc_hidden()) {
+                    if s.fields.iter().any(|f| !f.is_stripped()) {
                         Some(("Fields", &s.fields))
                     } else {
                         None
